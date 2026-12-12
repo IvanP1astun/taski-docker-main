@@ -67,12 +67,14 @@ Workflow `.github/workflows/main.yml`:
 
 1. **Pull request** — только проверки: flake8, тесты backend (с PostgreSQL), тесты frontend.
 2. **Push в `master`** — те же проверки, затем сборка образов backend / frontend / gateway,
-   публикация в Docker Hub и деплой на сервер (`docker compose pull`, `up -d`, миграции, статика),
-   уведомление в Telegram.
+   публикация в Docker Hub.
 
-Секреты репозитория: `DOCKER_USERNAME`, `DOCKER_PASSWORD`, `HOST`, `USER`, `SSH_KEY`,
-`SSH_PASSPHRASE`, `TELEGRAM_TO`, `TELEGRAM_TOKEN`. На сервере в каталоге `taski/` должен лежать
-файл `.env` (включая `SECRET_KEY`).
+Секреты репозитория: `DOCKER_USERNAME`, `DOCKER_PASSWORD`.
+
+Автоматический деплой отключён: боевого сервера у проекта сейчас нет. Образы публикуются в Docker Hub
+(`taski_backend`, `taski_frontend`, `taski_gateway`), на любом сервере проект запускается через
+`docker-compose.production.yml` (`docker compose -f docker-compose.production.yml pull && ... up -d`,
+затем миграции и сбор статики, как в разделе «Запуск локально»; в `.env` нужен `SECRET_KEY`).
 
 ## Автор
 
