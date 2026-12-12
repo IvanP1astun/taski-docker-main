@@ -48,5 +48,7 @@ class TaskiAPITestCase(TestCase):
 
     def test_task_creation_requires_title(self):
         """Без заголовка задача не создаётся."""
-        response = self.guest_client.post('/api/tasks/', data={'description': 'x'})
+        response = self.guest_client.post(
+            '/api/tasks/', data={'description': 'x'}
+        )
         self.assertEqual(response.status_code, HTTPStatus.BAD_REQUEST)
